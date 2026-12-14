@@ -138,7 +138,7 @@
     font: inherit;
     cursor: pointer;
     padding: 9px 14px;
-    min-height: 44px;
+    min-height: 48px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--bg-soft);
@@ -201,6 +201,16 @@
     border-radius: 8px;
     font-size: 0.95rem;
     margin-bottom: 14px;
+  }
+
+  .aula-banner {
+    background: var(--ok-bg);
+    border: 1.5px solid var(--ok-border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
   }
 
   .formula-box {
@@ -270,7 +280,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 6px 12px;
-    min-height: 44px;
+    min-height: 48px;
   }
   .slider-wrap input[type="range"] {
     width: 135px;
@@ -293,15 +303,15 @@
   .check-row label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     cursor: pointer;
-    min-height: 36px;
+    min-height: 40px;
     font-weight: 600;
     font-size: 0.95rem;
   }
   .check-row input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     accent-color: var(--primary);
   }
 
@@ -381,7 +391,7 @@
   }
   .q-fig {
     margin: 8px 0 12px;
-    background: var(--canvas-bg);
+    background: #f8fafc;
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 8px;
@@ -441,11 +451,50 @@
   input[type="text"], input[type="email"], textarea {
     width: 100%;
     padding: 10px 12px;
+    min-height: 46px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--bg);
     color: var(--text);
     font: inherit;
+  }
+  input[readonly] {
+    background: var(--bg-soft);
+    font-weight: 600;
+  }
+
+  .teammates-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .teammates-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (min-width: 640px) {
+    .teammates-list { grid-template-columns: repeat(2, 1fr); }
+  }
+  .teammate-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 44px;
+    font-weight: 500;
+  }
+  .teammate-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--primary);
   }
 
   .modal-backdrop {
@@ -498,6 +547,8 @@
 </header>
 
 <main>
+  <div id="aulaSessionBanner" class="aula-banner hide"></div>
+
   <nav class="tabs" aria-label="Secciones del simulador">
     <button id="tabIntro" class="sel" type="button">1. Introducción al concepto de campo eléctrico</button>
     <button id="tabFormal" type="button">2. Formalización: Campo de una carga puntual</button>
@@ -652,7 +703,7 @@
     </div>
   </section>
 
-  <!-- ==================== PESTAÑA 3: EVALUACIÓN (10 PREGUNTAS CON IMÁGENES + CORREO + TICKET PDF) ==================== -->
+  <!-- ==================== PESTAÑA 3: EVALUACIÓN (AULA VIRTUAL + MODO INDEPENDIENTE) ==================== -->
   <section id="secEval" class="hide">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
@@ -660,12 +711,12 @@
         <span id="modeBadge" style="font-weight:700;padding:4px 10px;border-radius:8px;background:var(--bg-soft);border:1px solid var(--border)">Evaluación (10 ítems · 1,0 pt c/u)</span>
       </div>
       <p style="color:var(--muted);margin-bottom:0">
-        Respondé las 10 propuestas de opción múltiple apoyándote en el esquema de cada enunciado (<em>k</em> = 9,0 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>). Cada ítem vale 1,0 punto (calificación final de 0,0 a 10,0). Ingresá tu correo del estudiante para el control de Classroom y emití tu ticket de salida en PDF.
+        Respondé las 10 propuestas de opción múltiple apoyándote en el esquema de cada enunciado (<em>k</em> = 9,0 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>). Cada ítem vale 1,0 punto (calificación final de 0,0 a 10,0).
       </p>
     </div>
 
     <div id="evalStudentCard" class="card">
-      <h3>Datos del estudiante para control en Classroom y ticket PDF</h3>
+      <h3>Identificación del estudiante</h3>
       <div class="field-grid">
         <div>
           <label for="inpTarea"><strong>Tarea:</strong></label>
@@ -680,11 +731,20 @@
           <input type="text" id="inpNombre" placeholder="Ingresá tu nombre completo">
         </div>
         <div>
-          <label for="inpCorreo"><strong>Correo del estudiante:</strong></label>
-          <input type="email" id="inpCorreo" placeholder="estudiante@correo.com">
+          <label id="lblCiOrMail" for="inpCiOrMail"><strong>Cédula (sin puntos ni guion) o correo:</strong></label>
+          <input type="text" id="inpCiOrMail" placeholder="Ej.: 51234567 o correo@dominio.com">
         </div>
       </div>
-      <p id="evalValMsg" class="hide" style="color:var(--q-pos);font-weight:700;margin:4px 0 0"></p>
+
+      <div id="teammatesContainer" class="teammates-box hide">
+        <strong>👥 ¿Trabajaste en equipo en esta actividad? (Opcional)</strong>
+        <p style="margin:4px 0 8px;font-size:0.9rem;color:var(--muted)">
+          Marcá a los compañeros de tu grupo que resolvieron la actividad contigo para que la calificación se registre también en su historial del Aula Virtual:
+        </p>
+        <div id="teammatesList" class="teammates-list"></div>
+      </div>
+
+      <p id="evalValMsg" class="hide" style="color:var(--q-pos);font-weight:700;margin:8px 0 0"></p>
     </div>
 
     <div class="score-bar">
@@ -695,20 +755,20 @@
     <div id="evalQuiz"></div>
 
     <div id="evalCloseCard" class="card">
-      <h3>Cierre de evaluación, ticket de salida en PDF y comprobante</h3>
-      <p style="font-size:0.94rem;color:var(--muted)">
-        Completá tu grupo, nombre, apellido y correo del estudiante, y respondé las 10 consignas. Luego presioná <strong>Finalizar evaluación y emitir ticket</strong> para registrar tu calificación y descargar el ticket de salida en PDF.
+      <h3>Cierre de evaluación, registro y ticket de salida</h3>
+      <p id="closeHelpText" style="font-size:0.94rem;color:var(--muted)">
+        Verificá tus datos y respondé las 10 consignas. Luego presioná <strong>Finalizar evaluación y registrar</strong>.
       </p>
       <div class="control-group">
-        <button type="button" id="btnFinishEval" class="accent">✅ Finalizar evaluación y emitir ticket</button>
+        <button type="button" id="btnFinishEval" class="accent">✅ Finalizar evaluación y registrar</button>
         <button type="button" id="btnDownloadPdf" class="primary hide">📄 Descargar ticket de salida (PDF)</button>
       </div>
 
       <div id="syncStatus" class="readout-box hide" style="margin-top:12px"></div>
 
       <div id="backupBox" class="hide" style="margin-top:12px">
-        <label for="txtBackup"><strong>Comprobante de respaldo para CREA / Classroom (copiar y pegar):</strong></label>
-        <textarea id="txtBackup" rows="4" readonly style="margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:0.9rem"></textarea>
+        <label for="txtBackup"><strong>Comprobante de respaldo (copiar y pegar si lo necesitás):</strong></label>
+        <textarea id="txtBackup" rows="5" readonly style="margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:0.9rem"></textarea>
         <div class="control-group">
           <button type="button" id="btnCopyBackup">📋 Copiar comprobante</button>
         </div>
@@ -725,42 +785,16 @@
       <button type="button" id="btnCloseGuide">✕ Cerrar</button>
     </div>
 
-    <h3>1. Fundamentación epistemológica y progresión didáctica</h3>
+    <h3>1. Integración con el Aula Virtual (Curso Web 3.º EMS)</h3>
     <p>
-      Introducir directamente la fórmula <em>E</em> = <em>k</em>·|<em>q</em>|/<em>r</em><sup>2</sup> suele llevar a que el estudiantado confunda el concepto general de campo eléctrico con el caso particular de una carga puntual aislada. Por ello, este recurso organiza el aprendizaje en tres etapas progresivas adaptadas a 3.º EMS general:
+      Cuando el estudiante abre este recurso desde la pestaña <strong>📚 Curso</strong> del Aula Virtual, el enlace envía automáticamente sus credenciales por parámetros de URL (<code>?ci=...&amp;nombre=...&amp;grupo=...&amp;tarea=...&amp;api=...&amp;companeros=...</code>). Al finalizar la Pestaña 3, los resultados se registran directamente en <code>Respuestas_Evaluaciones</code> y <code>Notas_Entregas</code> de Google Sheets mediante <code>action: "guardar_evaluacion"</code>.
     </p>
-    <ul>
-      <li><strong>Pestaña 1 (Introducción conceptual):</strong> Parte de un escenario limpio (sin cargas ni punto de prueba inicial), recuerda la Ley de Coulomb y define operativamente <span class="vec">E</span> = <span class="vec">F</span><sub>e</sub> / <em>q</em><sub>0</sub>. Comienza colocando una carga puntual para investigar el campo que crea y avanza en 10 preguntas graduadas (incluyendo 3 sobre líneas de campo).</li>
-      <li><strong>Pestaña 2 (Formalización para cargas puntuales en el eje <em>x</em>):</strong> Deduce <em>E</em> = <em>k</em>·|<em>q</em>|/<em>r</em><sup>2</sup> con <em>k</em> = 9,0 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>. Restringe las posiciones al eje horizontal <em>x</em> (en pasos exactos de 0,50 m) para focalizar en la relación cuadrática con la distancia y la superposición colineal (suma o resta según sentido hacia +<em>x</em> o −<em>x</em>), aclarando que el signo de <em>q</em> no va en los cálculos del módulo. El cálculo de campo eléctrico en el plano se deja para orientaciones específicas y no está contemplado en este simulador.</li>
-      <li><strong>Pestaña 3 (Evaluación y ticket PDF):</strong> 10 preguntas ilustradas de opción múltiple (1,0 punto cada una, calificación de 0,0 a 10,0), con control por correo del estudiante, descarga de ticket en PDF y comprobante de respaldo.</li>
-    </ul>
 
-    <h3>2. Atención a la diversidad (Diseño Universal para el Aprendizaje · DUA)</h3>
+    <h3>2. Progresión didáctica</h3>
     <ul>
-      <li><strong>Dosificación cognitiva:</strong> El anclaje exacto al eje <em>x</em> en la Pestaña 2 evita desviaciones milimétricas y carga trigonométrica innecesaria.</li>
-      <li><strong>Claridad visual:</strong> Cada consigna de evaluación incluye un esquema gráfico con cargas, distancias y puntos de referencia para apoyar la lectura del enunciado, junto con modo claro/oscuro.</li>
-    </ul>
-
-    <h3>3. Errores conceptuales frecuentes a trabajar en aula</h3>
-    <ul>
-      <li><strong>Creer que si no hay carga de prueba en P, el campo eléctrico es nulo:</strong> La Pestaña 1 enfatiza que <span class="vec">E</span> es una propiedad del punto del espacio generada por la carga fuente, aunque no haya ningún detector colocado allí.</li>
-      <li><strong>Introducir el signo de <em>q</em> en el cálculo del módulo <em>E</em>:</strong> El módulo es siempre positivo y se calcula con |<em>q</em>|; el signo de la carga determina el sentido del vector sobre el eje <em>x</em> (hacia +<em>x</em> o hacia −<em>x</em>).</li>
-      <li><strong>Confundir dirección con sentido:</strong> Sobre el eje <em>x</em>, todos los vectores comparten la misma dirección (horizontal), pero pueden tener sentido hacia la derecha (+<em>x</em>) o hacia la izquierda (−<em>x</em>).</li>
-    </ul>
-
-    <h3>4. Sugerencia de secuencia didáctica según carga horaria</h3>
-    <p>La distribución de tiempos depende del turno y del formato de clase del grupo:</p>
-    <ul>
-      <li><strong>Formato hora simple (~40 minutos):</strong>
-        <br>1) <em>Apertura (10 min):</em> Recordar la Ley de Coulomb y presentar la definición operativa <span class="vec">E</span> = <span class="vec">F</span><sub>e</sub> / <em>q</em><sub>0</sub> en la Pestaña 1 a partir del escenario limpio.
-        <br>2) <em>Exploración guiada (20 min):</em> Colocar una carga puntual y el punto P, observar <span class="vec">F</span><sub>e</sub> y <span class="vec">E</span>, probar distintas posiciones y valores de carga con el deslizador o accesos rápidos, activar las líneas de campo y avanzar en las preguntas de indagación.
-        <br>3) <em>Cierre breve (10 min):</em> Puesta en común sobre creación, detección y representación de <span class="vec">E</span>, dejando la Pestaña 2 y la Pestaña 3 para la siguiente clase o tarea domiciliaria.
-      </li>
-      <li><strong>Formato hora doble o módulo (~80 minutos):</strong>
-        <br>1) <em>Construcción conceptual (30 min):</em> Desarrollo completo de las 10 preguntas de la Pestaña 1 y discusión colectiva.
-        <br>2) <em>Formalización y cálculo en el eje x (25 min):</em> Deducción de <em>E</em> = <em>k</em>·|<em>q</em>|/<em>r</em><sup>2</sup> en la Pestaña 2 y resolución de un caso colineal en el cuaderno contrastando con la calculadora científica.
-        <br>3) <em>Evaluación (25 min):</em> Resolución de las 10 preguntas ilustradas de la Pestaña 3 con correo del estudiante y descarga del ticket en PDF.
-      </li>
+      <li><strong>Pestaña 1 (Introducción conceptual):</strong> Parte de un escenario limpio, recuerda la Ley de Coulomb y define operativamente <span class="vec">E</span> = <span class="vec">F</span><sub>e</sub> / <em>q</em><sub>0</sub> con 10 preguntas graduadas (incluyendo líneas de campo).</li>
+      <li><strong>Pestaña 2 (Formalización en el eje <em>x</em>):</strong> Deduce <em>E</em> = <em>k</em>·|<em>q</em>|/<em>r</em><sup>2</sup> con <em>k</em> = 9,0 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup> en pasos exactos de 0,50 m sobre el eje horizontal <em>x</em>, contrastando el planteo en cuaderno y calculadora científica.</li>
+      <li><strong>Pestaña 3 (Evaluación y ticket PDF):</strong> 10 preguntas ilustradas de opción múltiple (1,0 pt cada una), soporte para trabajo en equipo, registro en planilla del Aula Virtual y descarga de ticket en PDF.</li>
     </ul>
   </div>
 </div>
@@ -769,11 +803,35 @@
 (() => {
   "use strict";
 
-  const ENDPOINT_PLANILLA = "";
+  const DEFAULT_AULA_API = "https://script.google.com/macros/s/AKfycbzu0zouXnp_VB4eP6tjW4cajg4VjwafOac4sUD224gUOnbKX6ExlXlz6J_Awhso9Tj2/exec";
 
   const urlParams = new URLSearchParams(window.location.search);
-  const PARAM_TAREA = (urlParams.get("tarea") || "Evaluacion_Campo_3EMS").trim();
+  const PARAM_CI = (urlParams.get("ci") || "").trim();
+  const PARAM_NOMBRE = (urlParams.get("nombre") || "").trim();
   const PARAM_GRUPO = (urlParams.get("grupo") || "").trim();
+  const PARAM_TAREA = (urlParams.get("tarea") || "Evaluacion_Campo_3EMS").trim();
+  const PARAM_API = (urlParams.get("api") || "").trim();
+  const PARAM_COMPANEROS = (urlParams.get("companeros") || "").trim();
+
+  const IS_AULA_MODE = Boolean(PARAM_CI);
+  const ACTIVE_ENDPOINT = PARAM_API || (IS_AULA_MODE ? DEFAULT_AULA_API : "");
+
+  function parseCompaneros(raw) {
+    if (!raw) return [];
+    return raw
+      .split("|")
+      .map(entry => {
+        const idx = entry.indexOf(":");
+        if (idx <= 0) return null;
+        return {
+          ci: entry.slice(0, idx).trim(),
+          nombre: entry.slice(idx + 1).trim()
+        };
+      })
+      .filter(item => item && item.ci && item.nombre && item.ci !== PARAM_CI);
+  }
+
+  const AVAILABLE_TEAMMATES = parseCompaneros(PARAM_COMPANEROS);
 
   const $ = id => document.getElementById(id);
   const K_COULOMB = 9.0e9;
@@ -1700,7 +1758,7 @@
     formalCtx.strokeStyle = getCssVar("--card");
     formalCtx.stroke();
     formalCtx.font = "italic bold 16px Georgia, serif";
-    formalCtx.fillText("P", formalState.pointP.x - 5, AXIS_Y + 26);
+    formalCtx.fillText("P", formalState.pointP.x - 5, AXIS_Y - 14);
     formalCtx.restore();
 
     if ($("chkFormalIndiv").checked && analysis.items.length > 1) {
@@ -2407,8 +2465,8 @@
           plain: 'Porque las cargas pequeñas no sufren fuerza eléctrica.'
         },
         {
-          html: 'Para que el campo eléctrico pase a medirse en Newtons.',
-          plain: 'Para que el campo eléctrico pase a medirse en Newtons.'
+          html: 'Para que el campo eléctrico pase a medirse en Newton.',
+          plain: 'Para que el campo eléctrico pase a medirse en Newton.'
         }
       ],
       ans: 0,
@@ -2558,7 +2616,7 @@
   renderQuiz("evalQuiz", evalState, "evalScore", true);
 
   /* =========================================================================
-     GENERADOR PDF NATIVO (SIN DEPENDENCIAS EXTERNAS) + TICKET DE SALIDA
+     GENERADOR PDF NATIVO (TICKET DE SALIDA)
      ========================================================================= */
   function toPdfWin1252(str) {
     const map = {
@@ -2631,7 +2689,7 @@
         cmds.push(`0.796 0.835 0.882 RG 0.8 w ${marginX} ${y - 68} ${contentW} 68 re S`);
         cmds.push(`0.059 0.090 0.165 rg`);
         cmds.push(`BT /F2 10.5 Tf ${marginX + 12} ${y - 18} Td (Estudiante: ${escapePdfText(data.nombre)}) Tj ET`);
-        cmds.push(`BT /F1 10 Tf ${marginX + 12} ${y - 33} Td (Correo: ${escapePdfText(data.correo)}   |   Grupo: ${escapePdfText(data.grupo)}) Tj ET`);
+        cmds.push(`BT /F1 10 Tf ${marginX + 12} ${y - 33} Td (ID/CI/Correo: ${escapePdfText(data.ciOrMail)}   |   Grupo: ${escapePdfText(data.grupo)}) Tj ET`);
         cmds.push(`BT /F1 9.5 Tf ${marginX + 12} ${y - 48} Td (Tarea: ${escapePdfText(data.tarea)}   |   Aciertos: ${data.correctCount}/${data.totalCount}) Tj ET`);
         cmds.push(`BT /F1 9 Tf ${marginX + 12} ${y - 61} Td (Fecha/Hora: ${escapePdfText(data.fechaHora)}   |   Codigo: ${escapePdfText(data.codigo)}) Tj ET`);
 
@@ -2731,16 +2789,49 @@
   }
 
   /* =========================================================================
-     EVALUACIÓN DE 10 PREGUNTAS + CORREO DEL ESTUDIANTE + TICKET PDF
+     INTEGRACIÓN CON AULA VIRTUAL (CURSO WEB) Y CIERRE DE EVALUACIÓN
      ========================================================================= */
   let lastReportData = null;
 
   function initEvaluationMode() {
     $("inpTarea").value = PARAM_TAREA;
-    if (PARAM_GRUPO) {
-      $("inpGrupo").value = PARAM_GRUPO;
-      $("modeBadge").textContent = `Evaluación · ${PARAM_TAREA} (${PARAM_GRUPO})`;
+
+    if (IS_AULA_MODE) {
+      const banner = $("aulaSessionBanner");
+      banner.classList.remove("hide");
+      banner.innerHTML = `🎓 <strong>Sesión vinculada al Aula Virtual · 3.º EMS:</strong> ${PARAM_NOMBRE || "Estudiante"} (CI: ${PARAM_CI}${PARAM_GRUPO ? " · Grupo: " + PARAM_GRUPO : ""}). Tu calificación se guardará automáticamente en tu historial.`;
+
+      $("modeBadge").textContent = `Aula Virtual · ${PARAM_TAREA}${PARAM_GRUPO ? " (" + PARAM_GRUPO + ")" : ""}`;
+
+      if (PARAM_GRUPO) {
+        $("inpGrupo").value = PARAM_GRUPO;
+        $("inpGrupo").readOnly = true;
+      }
+      if (PARAM_NOMBRE) {
+        $("inpNombre").value = PARAM_NOMBRE;
+        $("inpNombre").readOnly = true;
+      }
+      $("lblCiOrMail").innerHTML = "<strong>Cédula de Identidad (Aula Virtual):</strong>";
+      $("inpCiOrMail").value = PARAM_CI;
+      $("inpCiOrMail").readOnly = true;
+
+      if (AVAILABLE_TEAMMATES.length > 0) {
+        const tmBox = $("teammatesContainer");
+        const tmList = $("teammatesList");
+        tmBox.classList.remove("hide");
+        tmList.innerHTML = "";
+        AVAILABLE_TEAMMATES.forEach(tm => {
+          const lbl = document.createElement("label");
+          lbl.className = "teammate-item";
+          lbl.innerHTML = `<input type="checkbox" value="${tm.ci}" data-nombre="${tm.nombre}"> <span>${tm.nombre}</span>`;
+          tmList.appendChild(lbl);
+        });
+      }
+
+      $("closeHelpText").textContent = "Respondé las 10 consignas y presioná Finalizar evaluación y registrar para enviar tu calificación al Aula Virtual y descargar tu ticket en PDF.";
     } else {
+      if (PARAM_GRUPO) $("inpGrupo").value = PARAM_GRUPO;
+      if (PARAM_NOMBRE) $("inpNombre").value = PARAM_NOMBRE;
       $("modeBadge").textContent = `Evaluación · ${PARAM_TAREA}`;
     }
   }
@@ -2754,14 +2845,23 @@
     return (hash >>> 0).toString(36).toUpperCase().padStart(7, "0");
   }
 
+  function getSelectedTeammates() {
+    if (!IS_AULA_MODE) return [];
+    const checked = document.querySelectorAll('#teammatesList input[type="checkbox"]:checked');
+    return Array.from(checked).map(cb => ({
+      ci: cb.value,
+      nombre: cb.dataset.nombre || ""
+    }));
+  }
+
   $("btnFinishEval").addEventListener("click", async () => {
     const grupo = $("inpGrupo").value.trim();
     const nombre = $("inpNombre").value.trim();
-    const correo = $("inpCorreo").value.trim();
+    const ciOrMail = $("inpCiOrMail").value.trim();
     const valMsg = $("evalValMsg");
 
-    if (!grupo || !nombre || !correo) {
-      valMsg.textContent = "Completá tu grupo, nombre y apellido, y correo del estudiante antes de finalizar.";
+    if (!grupo || !nombre || !ciOrMail) {
+      valMsg.textContent = "Completá tu grupo, nombre y apellido, y cédula o correo antes de finalizar.";
       valMsg.classList.remove("hide");
       return;
     }
@@ -2777,12 +2877,16 @@
     $("btnFinishEval").disabled = true;
     $("inpGrupo").readOnly = true;
     $("inpNombre").readOnly = true;
-    $("inpCorreo").readOnly = true;
+    $("inpCiOrMail").readOnly = true;
+    document.querySelectorAll('#teammatesList input[type="checkbox"]').forEach(cb => { cb.disabled = true; });
 
     const ptsPerItem = 10 / evalState.length;
     const correctCount = evalState.filter(it => it.selected === it.ans).length;
     const calificacion = correctCount * ptsPerItem;
+    const calificacionStr = fmtNum(calificacion, 1);
     const fechaHora = new Date().toLocaleString("es-UY");
+    const companerosSeleccionados = getSelectedTeammates();
+
     const detalles = evalState.map((it, idx) => ({
       numero: idx + 1,
       consigna: it.qPlain,
@@ -2791,26 +2895,36 @@
       puntaje: it.selected === it.ans ? ptsPerItem : 0
     }));
 
-    const codigo = buildVerificationCode(`${PARAM_TAREA}|${grupo}|${nombre}|${correo}|${calificacion.toFixed(1)}|${fechaHora}`);
+    const detalleResumen = detalles
+      .map(d => `P${d.numero}: ${d.correcta ? "OK" : "ERR"} (${d.respuestaEstudiante})`)
+      .join(" | ");
+
+    const codigo = buildVerificationCode(`${PARAM_TAREA}|${grupo}|${nombre}|${ciOrMail}|${calificacion.toFixed(1)}|${fechaHora}`);
 
     lastReportData = {
       tarea: PARAM_TAREA,
       grupo,
       nombre,
-      correo,
+      ciOrMail,
+      ci: IS_AULA_MODE ? PARAM_CI : ciOrMail.replace(/\D/g, ""),
       correctCount,
       totalCount: evalState.length,
-      calificacion: fmtNum(calificacion, 1),
+      calificacion: calificacionStr,
       fechaHora,
       codigo,
+      companeros: companerosSeleccionados,
       detalles
     };
+
+    const equipoLine = companerosSeleccionados.length
+      ? `\nEquipo: ${nombre}, ${companerosSeleccionados.map(c => c.nombre).join(", ")}`
+      : "";
 
     const resumenCrea = [
       `TICKET DE SALIDA · EVALUACIÓN CAMPO ELÉCTRICO (3.º EMS)`,
       `Tarea: ${PARAM_TAREA} | Grupo: ${grupo}`,
-      `Estudiante: ${nombre} | Correo: ${correo}`,
-      `Aciertos: ${correctCount}/${evalState.length} | Calificación final: ${fmtNum(calificacion, 1)} / 10,0`,
+      `Estudiante: ${nombre} | ID: ${ciOrMail}${equipoLine}`,
+      `Aciertos: ${correctCount}/${evalState.length} | Calificación final: ${calificacionStr} / 10,0`,
       `Fecha/Hora: ${fechaHora} | Código: ${codigo}`
     ].join("\n");
 
@@ -2821,22 +2935,49 @@
     const syncBox = $("syncStatus");
     syncBox.classList.remove("hide");
 
-    if (!ENDPOINT_PLANILLA) {
-      syncBox.innerHTML = `<strong>✅ Ticket de salida emitido · Calificación: ${fmtNum(calificacion, 1)} / 10,0 (${correctCount}/${evalState.length} aciertos).</strong> Descargá tu ticket en PDF y copiá el comprobante con tu correo (<code>${correo}</code>) para entregar en Classroom / CREA.`;
+    if (!ACTIVE_ENDPOINT) {
+      syncBox.innerHTML = `<strong>✅ Ticket de salida emitido · Calificación: ${calificacionStr} / 10,0 (${correctCount}/${evalState.length} aciertos).</strong> Descargá tu ticket en PDF o copiá el comprobante.`;
       return;
     }
 
-    syncBox.innerHTML = `⏳ Registrando entrega en planilla docente...`;
+    syncBox.innerHTML = `⏳ Registrando entrega en el Aula Virtual...`;
+
+    const payload = {
+      action: "guardar_evaluacion",
+      ci: IS_AULA_MODE ? PARAM_CI : ciOrMail,
+      estudiante: nombre,
+      nombre: nombre,
+      grupo: grupo,
+      tarea: PARAM_TAREA,
+      calificacion: calificacionStr,
+      correctas: correctCount,
+      total_preguntas: evalState.length,
+      codigo_cierre: codigo,
+      detalle_respuestas: detalleResumen,
+      companeros: companerosSeleccionados
+    };
+
     try {
-      await fetch(ENDPOINT_PLANILLA, {
+      const resp = await fetch(ACTIVE_ENDPOINT, {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(lastReportData)
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
       });
-      syncBox.innerHTML = `<strong>✅ Entrega enviada a la planilla · Calificación: ${fmtNum(calificacion, 1)} / 10,0.</strong> Código: <code>${codigo}</code>.`;
+      let okMsg = `<strong>✅ Calificación registrada en el Aula Virtual: ${calificacionStr} / 10,0.</strong> Código de cierre: <code>${codigo}</code>.`;
+      if (resp.ok) {
+        try {
+          const json = await resp.json();
+          if (json && json.error) {
+            okMsg = `<strong>⚠️ Comprobante generado (${calificacionStr} / 10,0), pero el servidor informó:</strong> ${json.error}. Guardá el PDF o copiá el código <code>${codigo}</code>.`;
+          }
+        } catch (_) {}
+      }
+      if (companerosSeleccionados.length) {
+        okMsg += `<br>👥 También acreditada a: <strong>${companerosSeleccionados.map(c => c.nombre).join(", ")}</strong>.`;
+      }
+      syncBox.innerHTML = okMsg;
     } catch (err) {
-      syncBox.innerHTML = `<strong>✅ Comprobante generado · Calificación: ${fmtNum(calificacion, 1)} / 10,0.</strong> Descargá el ticket en PDF o copiá el comprobante.`;
+      syncBox.innerHTML = `<strong>✅ Comprobante generado · Calificación: ${calificacionStr} / 10,0.</strong> No se pudo confirmar la conexión inmediata con el servidor; descargá el ticket en PDF y copiá el código <code>${codigo}</code> como respaldo.`;
     }
   });
 
