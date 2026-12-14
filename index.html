@@ -1159,11 +1159,13 @@
     const maxSteps = 2600;
     let cx = startX;
     let cy = startY;
+    let minFieldSeen = Infinity;
     const points = [{ x: cx, y: cy, ang: 0 }];
 
     for (let step = 0; step < maxSteps; step++) {
       const f1 = calcFieldAt(chargeList, cx, cy);
-      if (f1.E < 50) break;
+      if (f1.E < minFieldSeen) minFieldSeen = f1.E;
+      if (f1.E < 500) break;
       const vx1 = (f1.Ex / f1.E) * dir;
       const vy1 = (-f1.Ey / f1.E) * dir;
 
@@ -1220,7 +1222,7 @@
       points.push({ x: cx, y: cy, ang });
     }
 
-    if (points.length < 2 || minFieldSeen < 50) return;
+    if (points.length < 2 || minFieldSeen < 500) return;
 
     ctx.beginPath();
     ctx.moveTo(points[0].x, points[0].y);
