@@ -755,19 +755,19 @@
     <div id="evalQuiz"></div>
 
     <div id="evalCloseCard" class="card">
-      <h3>Cierre de evaluación, registro y ticket de salida</h3>
+      <h3>Cierre de evaluación, ticket de salida en PDF y comprobante</h3>
       <p id="closeHelpText" style="font-size:0.94rem;color:var(--muted)">
-        Verificá tus datos y respondé las 10 consignas. Luego presioná <strong>Finalizar evaluación y registrar</strong>.
+        Completá tus datos y respondé las 10 consignas. Luego presioná <strong>Finalizar evaluación y emitir ticket</strong> para registrar tu calificación y descargar el ticket de salida en PDF.
       </p>
       <div class="control-group">
-        <button type="button" id="btnFinishEval" class="accent">✅ Finalizar evaluación y registrar</button>
+        <button type="button" id="btnFinishEval" class="accent">✅ Finalizar evaluación y emitir ticket</button>
         <button type="button" id="btnDownloadPdf" class="primary hide">📄 Descargar ticket de salida (PDF)</button>
       </div>
 
       <div id="syncStatus" class="readout-box hide" style="margin-top:12px"></div>
 
       <div id="backupBox" class="hide" style="margin-top:12px">
-        <label for="txtBackup"><strong>Comprobante de respaldo (copiar y pegar si lo necesitás):</strong></label>
+        <label for="txtBackup"><strong>Comprobante de respaldo para CREA / Classroom (copiar y pegar):</strong></label>
         <textarea id="txtBackup" rows="5" readonly style="margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:0.9rem"></textarea>
         <div class="control-group">
           <button type="button" id="btnCopyBackup">📋 Copiar comprobante</button>
@@ -785,16 +785,42 @@
       <button type="button" id="btnCloseGuide">✕ Cerrar</button>
     </div>
 
-    <h3>1. Integración con el Aula Virtual (Curso Web 3.º EMS)</h3>
+    <h3>1. Fundamentación epistemológica y progresión didáctica</h3>
     <p>
-      Cuando el estudiante abre este recurso desde la pestaña <strong>📚 Curso</strong> del Aula Virtual, el enlace envía automáticamente sus credenciales por parámetros de URL (<code>?ci=...&amp;nombre=...&amp;grupo=...&amp;tarea=...&amp;api=...&amp;companeros=...</code>). Al finalizar la Pestaña 3, los resultados se registran directamente en <code>Respuestas_Evaluaciones</code> y <code>Notas_Entregas</code> de Google Sheets mediante <code>action: "guardar_evaluacion"</code>.
+      Introducir directamente la fórmula <em>E</em> = <em>k</em>·|<em>q</em>|/<em>r</em><sup>2</sup> suele llevar a que el estudiantado confunda el concepto general de campo eléctrico con el caso particular de una carga puntual aislada. Por ello, este recurso organiza el aprendizaje en tres etapas progresivas adaptadas a 3.º EMS general:
     </p>
-
-    <h3>2. Progresión didáctica</h3>
     <ul>
-      <li><strong>Pestaña 1 (Introducción conceptual):</strong> Parte de un escenario limpio, recuerda la Ley de Coulomb y define operativamente <span class="vec">E</span> = <span class="vec">F</span><sub>e</sub> / <em>q</em><sub>0</sub> con 10 preguntas graduadas (incluyendo líneas de campo).</li>
-      <li><strong>Pestaña 2 (Formalización en el eje <em>x</em>):</strong> Deduce <em>E</em> = <em>k</em>·|<em>q</em>|/<em>r</em><sup>2</sup> con <em>k</em> = 9,0 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup> en pasos exactos de 0,50 m sobre el eje horizontal <em>x</em>, contrastando el planteo en cuaderno y calculadora científica.</li>
-      <li><strong>Pestaña 3 (Evaluación y ticket PDF):</strong> 10 preguntas ilustradas de opción múltiple (1,0 pt cada una), soporte para trabajo en equipo, registro en planilla del Aula Virtual y descarga de ticket en PDF.</li>
+      <li><strong>Pestaña 1 (Introducción conceptual):</strong> Parte de un escenario limpio (sin cargas ni punto de prueba inicial), recuerda la Ley de Coulomb y define operativamente <span class="vec">E</span> = <span class="vec">F</span><sub>e</sub> / <em>q</em><sub>0</sub>. Comienza colocando una carga puntual para investigar el campo que crea y avanza en 10 preguntas graduadas (incluyendo 3 sobre líneas de campo).</li>
+      <li><strong>Pestaña 2 (Formalización para cargas puntuales en el eje <em>x</em>):</strong> Deduce <em>E</em> = <em>k</em>·|<em>q</em>|/<em>r</em><sup>2</sup> con <em>k</em> = 9,0 × 10<sup>9</sup> N·m<sup>2</sup>/C<sup>2</sup>. Restringe las posiciones al eje horizontal <em>x</em> (en pasos exactos de 0,50 m) para focalizar en la relación cuadrática con la distancia y la superposición colineal (suma o resta según sentido hacia +<em>x</em> o −<em>x</em>), aclarando que el signo de <em>q</em> no va en los cálculos del módulo. El cálculo de campo eléctrico en el plano se deja para orientaciones específicas y no está contemplado en este simulador.</li>
+      <li><strong>Pestaña 3 (Evaluación y ticket PDF):</strong> 10 preguntas ilustradas de opción múltiple (1,0 punto cada una, calificación de 0,0 a 10,0), con control por correo del estudiante, descarga de ticket en PDF y comprobante de respaldo.</li>
+    </ul>
+
+    <h3>2. Atención a la diversidad (Diseño Universal para el Aprendizaje · DUA)</h3>
+    <ul>
+      <li><strong>Dosificación cognitiva:</strong> El anclaje exacto al eje <em>x</em> en la Pestaña 2 evita desviaciones milimétricas y carga trigonométrica innecesaria.</li>
+      <li><strong>Claridad visual:</strong> Cada consigna de evaluación incluye un esquema gráfico con cargas, distancias y puntos de referencia para apoyar la lectura del enunciado, junto con modo claro/oscuro.</li>
+    </ul>
+
+    <h3>3. Errores conceptuales frecuentes a trabajar en aula</h3>
+    <ul>
+      <li><strong>Creer que si no hay carga de prueba en P, el campo eléctrico es nulo:</strong> La Pestaña 1 enfatiza que <span class="vec">E</span> es una propiedad del punto del espacio generada por la carga fuente, aunque no haya ningún detector colocado allí.</li>
+      <li><strong>Introducir el signo de <em>q</em> en el cálculo del módulo <em>E</em>:</strong> El módulo es siempre positivo y se calcula con |<em>q</em>|; el signo de la carga determina el sentido del vector sobre el eje <em>x</em> (hacia +<em>x</em> o hacia −<em>x</em>).</li>
+      <li><strong>Confundir dirección con sentido:</strong> Sobre el eje <em>x</em>, todos los vectores comparten la misma dirección (horizontal), pero pueden tener sentido hacia la derecha (+<em>x</em>) o hacia la izquierda (−<em>x</em>).</li>
+    </ul>
+
+    <h3>4. Sugerencia de secuencia didáctica según carga horaria</h3>
+    <p>La distribución de tiempos depende del turno y del formato de clase del grupo:</p>
+    <ul>
+      <li><strong>Formato hora simple (~40 minutos):</strong>
+        <br>1) <em>Apertura (10 min):</em> Recordar la Ley de Coulomb y presentar la definición operativa <span class="vec">E</span> = <span class="vec">F</span><sub>e</sub> / <em>q</em><sub>0</sub> en la Pestaña 1 a partir del escenario limpio.
+        <br>2) <em>Exploración guiada (20 min):</em> Colocar una carga puntual y el punto P, observar <span class="vec">F</span><sub>e</sub> y <span class="vec">E</span>, probar distintas posiciones y valores de carga con el deslizador o accesos rápidos, activar las líneas de campo y avanzar en las preguntas de indagación.
+        <br>3) <em>Cierre breve (10 min):</em> Puesta en común sobre creación, detección y representación de <span class="vec">E</span>, dejando la Pestaña 2 y la Pestaña 3 para la siguiente clase o tarea domiciliaria.
+      </li>
+      <li><strong>Formato hora doble o módulo (~80 minutos):</strong>
+        <br>1) <em>Construcción conceptual (30 min):</em> Desarrollo completo de las 10 preguntas de la Pestaña 1 y discusión colectiva.
+        <br>2) <em>Formalización y cálculo en el eje x (25 min):</em> Deducción de <em>E</em> = <em>k</em>·|<em>q</em>|/<em>r</em><sup>2</sup> en la Pestaña 2 y resolución de un caso colineal en el cuaderno contrastando con la calculadora científica.
+        <br>3) <em>Evaluación (25 min):</em> Resolución de las 10 preguntas ilustradas de la Pestaña 3 con correo del estudiante y descarga del ticket en PDF.
+      </li>
     </ul>
   </div>
 </div>
@@ -1338,10 +1364,7 @@
       introCanvas.setPointerCapture(e.pointerId);
 
       if (introState.tool === "point") {
-        introState.pointP = {
-          x: Math.max(30, Math.min(CW - 30, pt.x)),
-          y: Math.max(30, Math.min(CH - 30, pt.y))
-        };
+        introState.pointP = snapPointToGrid(pt);
         introState.drag = "point";
       } else if (introState.tool === "move") {
         const idx = nearCharge(pt, 34);
@@ -1375,10 +1398,7 @@
       const pt = coords(e);
 
       if (introState.drag === "point") {
-        introState.pointP = {
-          x: Math.max(30, Math.min(CW - 30, pt.x)),
-          y: Math.max(30, Math.min(CH - 30, pt.y))
-        };
+        introState.pointP = snapPointToGrid(pt);
       } else if (typeof introState.drag === "number" && introState.charges[introState.drag]) {
         const snapped = snapPointToGrid(pt);
         introState.charges[introState.drag].x = snapped.x;
@@ -2616,7 +2636,7 @@
   renderQuiz("evalQuiz", evalState, "evalScore", true);
 
   /* =========================================================================
-     GENERADOR PDF NATIVO (TICKET DE SALIDA)
+     GENERADOR PDF NATIVO (SIN DEPENDENCIAS EXTERNAS) + TICKET DE SALIDA
      ========================================================================= */
   function toPdfWin1252(str) {
     const map = {
@@ -2828,7 +2848,7 @@
         });
       }
 
-      $("closeHelpText").textContent = "Respondé las 10 consignas y presioná Finalizar evaluación y registrar para enviar tu calificación al Aula Virtual y descargar tu ticket en PDF.";
+      $("closeHelpText").textContent = "Respondé las 10 consignas y presioná Finalizar evaluación y emitir ticket para enviar tu calificación al Aula Virtual y descargar tu ticket en PDF.";
     } else {
       if (PARAM_GRUPO) $("inpGrupo").value = PARAM_GRUPO;
       if (PARAM_NOMBRE) $("inpNombre").value = PARAM_NOMBRE;
@@ -2936,7 +2956,7 @@
     syncBox.classList.remove("hide");
 
     if (!ACTIVE_ENDPOINT) {
-      syncBox.innerHTML = `<strong>✅ Ticket de salida emitido · Calificación: ${calificacionStr} / 10,0 (${correctCount}/${evalState.length} aciertos).</strong> Descargá tu ticket en PDF o copiá el comprobante.`;
+      syncBox.innerHTML = `<strong>✅ Ticket de salida emitido · Calificación: ${calificacionStr} / 10,0 (${correctCount}/${evalState.length} aciertos).</strong> Descargá tu ticket en PDF y copiá el comprobante para entregar en Classroom / CREA.`;
       return;
     }
 
