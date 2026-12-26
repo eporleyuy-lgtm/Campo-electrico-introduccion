@@ -531,6 +531,53 @@
     color: var(--primary);
     margin: 16px 0 6px;
   }
+
+  /* ---------- Celular: controles compactos y simulación a la vista ---------- */
+  .sm { display: none; }
+  @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+    .lg { display: none; }
+    .sm { display: inline; }
+
+    header.inst-header { position: static; flex-wrap: nowrap; padding: 6px 10px; }
+    .inst-title h1 { font-size: 1rem; }
+    .inst-meta { font-size: 0.74rem; }
+    .header-actions { flex-wrap: nowrap; gap: 6px; }
+    .header-actions button { width: 42px; min-height: 40px; padding: 0; }
+
+    main { padding: 8px 8px 32px; }
+    .tabs { flex-wrap: nowrap; gap: 5px; margin: 2px 0 10px; }
+    .tabs button { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 4px 2px; font-size: 0.78rem; }
+    .card { padding: 12px 10px; }
+    .formula-box { padding: 10px 12px; gap: 10px; }
+    .formula-note-wide { flex-basis: 100%; }
+
+    .card.sim-stage { padding: 6px; gap: 6px; }
+    .sim-stage .toolbar-row { gap: 6px; }
+    .sim-stage .control-label { display: none; }
+    .sim-stage .control-group { flex: 1 1 100%; flex-wrap: nowrap; gap: 5px; margin: 0; }
+    .sim-stage .control-group button {
+      flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 2px 5px;
+      font-size: 0.82rem; line-height: 1.15; border-radius: 8px; white-space: nowrap;
+    }
+    .sim-stage .slider-wrap { flex: 1 1 auto; min-width: 0; min-height: 40px; gap: 5px; padding: 0 8px; font-size: 0.85rem; border-radius: 8px; }
+    .sim-stage .slider-wrap input[type="range"] { flex: 1 1 60px; width: 60px; min-width: 0; height: 36px; margin: 0; }
+    .sim-stage .slider-val { min-width: 54px; }
+    .sim-stage .control-group button[data-imult],
+    .sim-stage .control-group button[data-fmult] { flex: 0 0 42px; }
+    .sim-stage .check-row { flex: 1 1 100%; flex-wrap: nowrap; justify-content: space-around; gap: 6px; margin: 0; }
+    .sim-stage .check-row label { min-height: 40px; gap: 6px; font-size: 0.85rem; white-space: nowrap; }
+    .sim-stage .presets-row { order: 1; }
+    .sim-stage .stage-readout { order: 2; }
+    .readout-box { padding: 10px; }
+  }
+  /* Celular acostado: simulación a la izquierda, controles a la derecha */
+  @media (max-height: 500px) and (pointer: coarse) and (orientation: landscape) {
+    .card.sim-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; align-content: start; column-gap: 8px; }
+    .sim-stage > * { grid-column: 2; }
+    .sim-stage > canvas.stage-canvas { grid-column: 1; grid-row: 1 / span 5; width: auto; max-width: 54vw; max-height: calc(100vh - 16px); margin: 0; }
+    .sim-stage > .stage-readout { grid-column: 1 / -1; }
+    .sim-stage .check-row { flex-wrap: wrap; justify-content: flex-start; }
+  }
 </style>
 </head>
 <body>
@@ -541,8 +588,8 @@
     <div class="inst-meta">Física · 3.º EMS · Liceo IPOLL · Prof. Ernesto Medeiros</div>
   </div>
   <div class="header-actions">
-    <button id="btnGuia" type="button">📘 Guía docente</button>
-    <button id="btnTheme" type="button">🌙 Modo oscuro</button>
+    <button id="btnGuia" type="button" aria-label="Guía docente">📘<span class="lg"> Guía docente</span></button>
+    <button id="btnTheme" type="button" aria-label="Cambiar entre modo claro y oscuro">🌙<span class="lg"> Modo oscuro</span></button>
   </div>
 </header>
 
@@ -550,9 +597,9 @@
   <div id="aulaSessionBanner" class="aula-banner hide"></div>
 
   <nav class="tabs" aria-label="Secciones del simulador">
-    <button id="tabIntro" class="sel" type="button">1. Introducción al concepto de campo eléctrico</button>
-    <button id="tabFormal" type="button">2. Formalización: Campo de una carga puntual</button>
-    <button id="tabEval" type="button">3. Evaluación y síntesis</button>
+    <button id="tabIntro" class="sel" type="button">1. Introducción<span class="lg"> al concepto de campo eléctrico</span></button>
+    <button id="tabFormal" type="button">2. Formalización<span class="lg">: Campo de una carga puntual</span></button>
+    <button id="tabEval" type="button">3. Evaluación<span class="lg"> y síntesis</span></button>
   </nav>
 
   <!-- ==================== PESTAÑA 1: INTRODUCCIÓN AL CONCEPTO ==================== -->
@@ -576,11 +623,11 @@
       <div class="toolbar-row">
         <div class="control-group">
           <span class="control-label">Acción en plano:</span>
-          <button type="button" data-tool="point">📍 Ubicar / mover P</button>
-          <button type="button" data-tool="plus" class="sel">＋ Agregar <em>q</em> &gt; 0</button>
-          <button type="button" data-tool="minus">− Agregar <em>q</em> &lt; 0</button>
-          <button type="button" data-tool="move">✋ Mover <em>q</em></button>
-          <button type="button" data-tool="del">🗑 Quitar <em>q</em></button>
+          <button type="button" data-tool="point">📍<span class="lg"> Ubicar / mover</span> P</button>
+          <button type="button" data-tool="plus" class="sel">＋<span class="lg"> Agregar</span> <em>q</em><span class="lg"> &gt; 0</span></button>
+          <button type="button" data-tool="minus">−<span class="lg"> Agregar</span> <em>q</em><span class="lg"> &lt; 0</span></button>
+          <button type="button" data-tool="move">✋ Mover<span class="lg"> <em>q</em></span></button>
+          <button type="button" data-tool="del">🗑 Quitar<span class="lg"> <em>q</em></span></button>
         </div>
 
         <div class="control-group">
@@ -590,31 +637,31 @@
             <input type="range" id="introQSlider" min="0.5" max="10" step="0.5" value="2">
             <span id="introQVal" class="slider-val">2,0 μC</span>
           </div>
-          <button type="button" data-imult="0.5">0,5× (1,0 μC)</button>
-          <button type="button" data-imult="1" class="sel">1× (2,0 μC)</button>
-          <button type="button" data-imult="2">2× (4,0 μC)</button>
+          <button type="button" data-imult="0.5">0,5×<span class="lg"> (1,0 μC)</span></button>
+          <button type="button" data-imult="1" class="sel">1×<span class="lg"> (2,0 μC)</span></button>
+          <button type="button" data-imult="2">2×<span class="lg"> (4,0 μC)</span></button>
         </div>
       </div>
 
-      <div class="toolbar-row">
+      <div class="toolbar-row presets-row">
         <div class="control-group">
           <span class="control-label">Configuraciones:</span>
-          <button type="button" id="presetSingle">Una carga puntual</button>
-          <button type="button" id="presetDipole">Dipolo eléctrico (±2,0 μC)</button>
-          <button type="button" id="presetEqual">Dos cargas iguales</button>
-          <button type="button" id="presetClear">Limpiar escenario</button>
+          <button type="button" id="presetSingle">Una carga<span class="lg"> puntual</span></button>
+          <button type="button" id="presetDipole">Dipolo<span class="lg"> eléctrico (±2,0 μC)</span></button>
+          <button type="button" id="presetEqual">Dos<span class="lg"> cargas</span> iguales</button>
+          <button type="button" id="presetClear">Limpiar<span class="lg"> escenario</span></button>
         </div>
       </div>
 
       <canvas id="introCanvas" class="stage-canvas" width="980" height="620" aria-label="Escenario de exploración del concepto de campo eléctrico"></canvas>
 
       <div class="check-row">
-        <label><input type="checkbox" id="chkShowF" checked> Mostrar fuerza <span class="vec">F</span><sub>e</sub> sobre <em>q</em><sub>0</sub> &gt; 0 en P</label>
-        <label><input type="checkbox" id="chkShowE" checked> Mostrar vector campo eléctrico <span class="vec">E</span> en P</label>
-        <label><input type="checkbox" id="chkLines"> Describir con líneas de campo eléctrico</label>
+        <label><input type="checkbox" id="chkShowF" checked> <span><span class="lg">Mostrar fuerza </span><span class="sm">Fuerza </span><span class="vec">F</span><sub>e</sub><span class="lg"> sobre <em>q</em><sub>0</sub> &gt; 0 en P</span></span></label>
+        <label><input type="checkbox" id="chkShowE" checked> <span><span class="lg">Mostrar vector campo eléctrico </span><span class="sm">Campo </span><span class="vec">E</span><span class="lg"> en P</span></span></label>
+        <label><input type="checkbox" id="chkLines"> <span><span class="lg">Describir con líneas de campo eléctrico</span><span class="sm">Líneas</span></span></label>
       </div>
 
-      <div>
+      <div class="stage-readout">
         <h3 style="margin-bottom:8px">Observación conceptual en el punto P</h3>
         <div id="introReadout" class="readout-box"></div>
       </div>
@@ -656,11 +703,11 @@
       <div class="toolbar-row">
         <div class="control-group">
           <span class="control-label">Acción en eje <em>x</em>:</span>
-          <button type="button" data-ftool="point">📍 Ubicar / mover P</button>
-          <button type="button" data-ftool="plus" class="sel">＋ Agregar <em>q</em> &gt; 0</button>
-          <button type="button" data-ftool="minus">− Agregar <em>q</em> &lt; 0</button>
-          <button type="button" data-ftool="move">✋ Mover <em>q</em></button>
-          <button type="button" data-ftool="del">🗑 Quitar <em>q</em></button>
+          <button type="button" data-ftool="point">📍<span class="lg"> Ubicar / mover</span> P</button>
+          <button type="button" data-ftool="plus" class="sel">＋<span class="lg"> Agregar</span> <em>q</em><span class="lg"> &gt; 0</span></button>
+          <button type="button" data-ftool="minus">−<span class="lg"> Agregar</span> <em>q</em><span class="lg"> &lt; 0</span></button>
+          <button type="button" data-ftool="move">✋ Mover<span class="lg"> <em>q</em></span></button>
+          <button type="button" data-ftool="del">🗑 Quitar<span class="lg"> <em>q</em></span></button>
         </div>
 
         <div class="control-group">
@@ -670,9 +717,9 @@
             <input type="range" id="formalQSlider" min="0.5" max="10" step="0.5" value="2">
             <span id="formalQVal" class="slider-val">2,0 μC</span>
           </div>
-          <button type="button" data-fmult="0.5">0,5× (1,0 μC)</button>
-          <button type="button" data-fmult="1" class="sel">1× (2,0 μC)</button>
-          <button type="button" data-fmult="2">2× (4,0 μC)</button>
+          <button type="button" data-fmult="0.5">0,5×<span class="lg"> (1,0 μC)</span></button>
+          <button type="button" data-fmult="1" class="sel">1×<span class="lg"> (2,0 μC)</span></button>
+          <button type="button" data-fmult="2">2×<span class="lg"> (4,0 μC)</span></button>
         </div>
       </div>
 
@@ -680,18 +727,18 @@
 
       <div class="toolbar-row">
         <div class="check-row">
-          <label><input type="checkbox" id="chkFormalIndiv" checked> Mostrar vectores individuales (<span class="vec">E</span><sub>1</sub>, <span class="vec">E</span><sub>2</sub>, ...)</label>
-          <label><input type="checkbox" id="chkFormalLines"> Líneas de campo eléctrico</label>
+          <label><input type="checkbox" id="chkFormalIndiv" checked> <span><span class="lg">Mostrar vectores individuales (</span><span class="vec">E</span><sub>1</sub>, <span class="vec">E</span><sub>2</sub>, ...<span class="lg">)</span></span></label>
+          <label><input type="checkbox" id="chkFormalLines"> <span>Líneas de campo<span class="lg"> eléctrico</span></span></label>
         </div>
         <div class="control-group">
-          <button type="button" id="fPresetSingle">Una carga puntual</button>
-          <button type="button" id="fPresetDipole">Dipolo eléctrico (±2,0 μC)</button>
-          <button type="button" id="fPresetEqual">Dos cargas iguales</button>
-          <button type="button" id="fPresetClear">Limpiar escenario</button>
+          <button type="button" id="fPresetSingle">Una carga<span class="lg"> puntual</span></button>
+          <button type="button" id="fPresetDipole">Dipolo<span class="lg"> eléctrico (±2,0 μC)</span></button>
+          <button type="button" id="fPresetEqual">Dos<span class="lg"> cargas</span> iguales</button>
+          <button type="button" id="fPresetClear">Limpiar<span class="lg"> escenario</span></button>
         </div>
       </div>
 
-      <div id="formalReadout" class="readout-box"></div>
+      <div id="formalReadout" class="readout-box stage-readout"></div>
     </div>
 
     <div class="card">
@@ -861,15 +908,41 @@
 
   const $ = id => document.getElementById(id);
   const K_COULOMB = 9.0e9;
-  const CW = 980;
-  const CH = 620;
-  const FORMAL_H = 440;
-  const AXIS_Y = 220;
   const ORIGIN_X = 40;
   const GRID_STEP = 50;
   const PX_PER_M = 100;
   const BASE_Q_UC = 2.0;
-  const CHARGE_RADIUS = 20;
+
+  /* Vistas del lienzo. En el celular se dibuja un plano más chico (introducción) y con
+     trazos y letras más grandes (s), sin cambiar la escala física: 100 px = 1 m. */
+  const COMPACT_MQ = window.matchMedia("(max-width: 700px), (max-height: 500px) and (pointer: coarse)");
+  const INTRO_WIDE = { w: 980, h: 620, s: 1, vs: 1, r: 20, shift: 0, res: 1 };
+  const INTRO_COMPACT = { w: 600, h: 600, s: 1.6, vs: 1.25, r: 26, shift: -200, res: 2 };
+  const FORMAL_WIDE = { w: 980, h: 440, axisY: 220, s: 1, vs: 1, r: 20, res: 1 };
+  const FORMAL_COMPACT = { w: 980, h: 580, axisY: 320, s: 2.2, vs: 1.5, r: 25, res: 1.5 };
+  let introView = INTRO_WIDE;
+  let formalView = FORMAL_WIDE;
+
+  // Medidas de la vista que se está dibujando
+  let CW = 980;
+  let S = 1;
+  let CHARGE_RADIUS = 20;
+
+  function beginView(canvas, ctx, view) {
+    const w = Math.round(view.w * view.res);
+    const h = Math.round(view.h * view.res);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    ctx.setTransform(view.res, 0, 0, view.res, 0, 0);
+    ctx.clearRect(0, 0, view.w, view.h);
+    CW = view.w;
+    S = view.s;
+    CHARGE_RADIUS = view.r;
+  }
+
+  const px = n => `${Math.round(n * S)}px`;
 
   function snapToGrid(val, minV, maxV) {
     const snapped = Math.round(val / GRID_STEP) * GRID_STEP;
@@ -878,8 +951,8 @@
 
   function snapPointToGrid(pt) {
     return {
-      x: snapToGrid(pt.x, GRID_STEP, CW - GRID_STEP),
-      y: snapToGrid(pt.y, GRID_STEP, CH - GRID_STEP)
+      x: snapToGrid(pt.x, GRID_STEP, introView.w - GRID_STEP),
+      y: snapToGrid(pt.y, GRID_STEP, introView.h - GRID_STEP)
     };
   }
 
@@ -940,7 +1013,7 @@
     const html = document.documentElement;
     const isDark = html.getAttribute("data-theme") === "dark";
     html.setAttribute("data-theme", isDark ? "light" : "dark");
-    btnTheme.textContent = isDark ? "🌙 Modo oscuro" : "☀️ Modo claro";
+    btnTheme.innerHTML = isDark ? '🌙<span class="lg"> Modo oscuro</span>' : '☀️<span class="lg"> Modo claro</span>';
     drawIntroScene();
     drawFormalScene();
   });
@@ -983,7 +1056,7 @@
     return { Ex, Ey, E };
   }
 
-  function drawGridAndAxes(ctx, h = CH) {
+  function drawGridAndAxes(ctx, h = introView.h) {
     ctx.save();
     ctx.strokeStyle = getCssVar("--grid-line");
     ctx.lineWidth = 1;
@@ -1014,8 +1087,8 @@
     ctx.lineTo(CW - 24, h - 22);
     ctx.lineTo(CW - 24, h - 14);
     ctx.fill();
-    ctx.font = "italic bold 16px Georgia, serif";
-    ctx.fillText("x", CW - 32, h - 26);
+    ctx.font = `italic bold ${px(16)} Georgia, serif`;
+    ctx.fillText("x", CW - 20 - 12 * S, h - 26);
 
     ctx.beginPath();
     ctx.moveTo(18, h - 18);
@@ -1031,6 +1104,8 @@
   }
 
   function drawHorizontalAxis(ctx) {
+    const FORMAL_H = formalView.h;
+    const AXIS_Y = formalView.axisY;
     ctx.save();
     ctx.strokeStyle = getCssVar("--grid-line");
     ctx.lineWidth = 1;
@@ -1064,10 +1139,10 @@
     ctx.closePath();
     ctx.fill();
 
-    ctx.font = "italic bold 17px Georgia, serif";
-    ctx.fillText("x (m)", CW - 54, AXIS_Y - 14);
+    ctx.font = `italic bold ${px(17)} Georgia, serif`;
+    ctx.fillText("x (m)", CW - 12 - 42 * S, AXIS_Y - 14);
 
-    ctx.font = "600 12px sans-serif";
+    ctx.font = `600 ${px(12)} sans-serif`;
     ctx.textAlign = "center";
     for (let m = 0; m <= 9.001; m += 0.5) {
       const x = axisMetersToPx(m);
@@ -1080,22 +1155,23 @@
       ctx.stroke();
 
       ctx.fillStyle = getCssVar("--muted");
-      ctx.fillText(fmtNum(m, 1), x, AXIS_Y + 72);
+      if (S === 1) ctx.fillText(fmtNum(m, 1), x, AXIS_Y + 72);
+      else if (isInt) ctx.fillText(fmtNum(m, 1), x, FORMAL_H - 14);
     }
     ctx.restore();
   }
 
-  function drawStyledVector(ctx, x1, y1, angleRad, lengthPx, color, labelSymbol, subLabel = "", sideSign = -1, maxH = CH) {
+  function drawStyledVector(ctx, x1, y1, angleRad, lengthPx, color, labelSymbol, subLabel = "", sideSign = -1, maxH = introView.h, labelAtEnd = false) {
     if (lengthPx < 6) return;
     const x2 = x1 + Math.cos(angleRad) * lengthPx;
     const y2 = y1 + Math.sin(angleRad) * lengthPx;
-    const headLen = Math.min(18, Math.max(11, lengthPx * 0.22));
+    const headLen = Math.min(18 * S, Math.max(11 * S, lengthPx * 0.22));
     const headAngle = 0.42;
 
     ctx.save();
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
-    ctx.lineWidth = 3.8;
+    ctx.lineWidth = 3.8 * Math.sqrt(S);
     ctx.lineCap = "round";
 
     ctx.beginPath();
@@ -1125,36 +1201,45 @@
       perpY = -perpY;
     }
 
-    const offsetDist = 24;
-    const rawX = baseX + perpX * offsetDist - 7;
-    const rawY = baseY + perpY * offsetDist + 5;
-    const safeX = Math.max(18, Math.min(CW - 46, rawX));
-    const safeY = Math.max(28, Math.min(maxH - 16, rawY));
+    const offsetDist = 24 * (S === 1 ? 1 : S * 0.8);
+    const rawX = baseX + perpX * offsetDist - 7 * S;
+    const rawY = baseY + perpY * offsetDist + 5 * S;
+    let safeX = Math.max(18, Math.min(CW - 46 * S, rawX));
+    let safeY = Math.max(28 * S, Math.min(maxH - 16, rawY));
+    if (labelAtEnd) {
+      // Vector horizontal: etiqueta a continuación de la punta o, si no entra, detrás del origen
+      const w = 26 * S;
+      const right = Math.max(x1, x2) + 8;
+      const left = Math.min(x1, x2) - 8 - w;
+      const preferRight = x2 > x1;
+      safeX = preferRight ? (right + w <= CW ? right : left) : (left >= 0 ? left : right);
+      safeY = y1 + 6 * S;
+    }
 
-    ctx.font = "italic bold 18px Georgia, serif";
+    ctx.font = `italic bold ${px(18)} Georgia, serif`;
     ctx.textAlign = "left";
     ctx.fillText(labelSymbol, safeX, safeY);
     const symW = ctx.measureText(labelSymbol).width;
 
     if (subLabel) {
-      ctx.font = "bold 12px sans-serif";
-      ctx.fillText(subLabel, safeX + symW + 1, safeY + 4);
+      ctx.font = `bold ${px(12)} sans-serif`;
+      ctx.fillText(subLabel, safeX + symW + 1, safeY + 4 * S);
     }
 
-    const ay = safeY - 17;
-    ctx.lineWidth = 1.7;
+    const ay = safeY - 17 * S;
+    ctx.lineWidth = 1.7 * S;
     ctx.beginPath();
     ctx.moveTo(safeX, ay);
     ctx.lineTo(safeX + symW + 2, ay);
-    ctx.moveTo(safeX + symW - 2, ay - 3);
+    ctx.moveTo(safeX + symW + 2 - 4 * S, ay - 3 * S);
     ctx.lineTo(safeX + symW + 2, ay);
-    ctx.lineTo(safeX + symW - 2, ay + 3);
+    ctx.lineTo(safeX + symW + 2 - 4 * S, ay + 3 * S);
     ctx.stroke();
 
     ctx.restore();
   }
 
-  function traceStreamline(ctx, chargeList, startX, startY, dir, discardIfHitsCharge = false, h = CH) {
+  function traceStreamline(ctx, chargeList, startX, startY, dir, discardIfHitsCharge = false, h = introView.h) {
     const stepSize = 2.5;
     const maxSteps = 2600;
     let cx = startX;
@@ -1238,23 +1323,23 @@
       ctx.translate(p.x, p.y);
       ctx.rotate(p.ang);
       ctx.beginPath();
-      ctx.moveTo(5, 0);
-      ctx.lineTo(-5, -4);
-      ctx.lineTo(-5, 4);
+      ctx.moveTo(5 * S, 0);
+      ctx.lineTo(-5 * S, -4 * S);
+      ctx.lineTo(-5 * S, 4 * S);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
     }
   }
 
-  function drawFieldLines(ctx, chargeList, h = CH) {
+  function drawFieldLines(ctx, chargeList, h = introView.h) {
     if (!chargeList.length) return;
     const lineColor = getCssVar("--vec-e");
     ctx.save();
     ctx.strokeStyle = lineColor;
     ctx.fillStyle = lineColor;
     ctx.globalAlpha = 0.65;
-    ctx.lineWidth = 1.75;
+    ctx.lineWidth = 1.75 * Math.sqrt(S);
 
     const posCharges = chargeList.filter(c => c.q > 0);
     const negCharges = chargeList.filter(c => c.q < 0);
@@ -1294,7 +1379,22 @@
     ctx.restore();
   }
 
+  // Renglón de etiqueta de cada carga, para que no se encimen las vecinas (vista de celular)
+  function labelLevels(chargeList) {
+    const levels = new Map();
+    chargeList.slice().sort((a, b) => a.x - b.x).forEach(c => {
+      const used = [...levels.keys()]
+        .filter(o => Math.abs(o.y - c.y) < 60 * S && Math.abs(o.x - c.x) < 55 * S)
+        .map(o => levels.get(o));
+      let level = 0;
+      while (used.includes(level)) level++;
+      levels.set(c, level);
+    });
+    return levels;
+  }
+
   function drawCharges(ctx, chargeList) {
+    const levels = labelLevels(chargeList);
     chargeList.forEach((c, idx) => {
       const isPos = c.q > 0;
       const fill = isPos ? getCssVar("--q-pos") : getCssVar("--q-neg");
@@ -1309,18 +1409,32 @@
       ctx.stroke();
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 23px sans-serif";
+      ctx.font = `bold ${Math.round(CHARGE_RADIUS * 1.15)}px sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(isPos ? "+" : "−", c.x, c.y + 1);
 
       ctx.fillStyle = getCssVar("--text");
+      const valueText = `${isPos ? "+" : "−"}${fmtNum(Math.abs(c.q), 1)} μC`;
+      if (S !== 1) {
+        // Celular: q y su valor en dos renglones; si hay otra carga cerca, se escalona
+        const level = levels.get(c);
+        const y0 = c.y + CHARGE_RADIUS + (9 + level * 27) * S;
+        ctx.font = `italic bold ${px(15)} Georgia, serif`;
+        ctx.fillText("q", c.x - 4 * S, y0);
+        ctx.font = `bold ${px(10)} sans-serif`;
+        ctx.fillText(String(idx + 1), c.x + 5 * S, y0 + 4 * S);
+        ctx.font = `600 ${px(12)} sans-serif`;
+        ctx.fillText(valueText, Math.max(28 * S, Math.min(CW - 28 * S, c.x)), y0 + 15 * S);
+        ctx.restore();
+        return;
+      }
       ctx.font = "italic bold 16px Georgia, serif";
       ctx.fillText("q", c.x - 10, c.y + 34);
       ctx.font = "bold 11px sans-serif";
       ctx.fillText(String(idx + 1), c.x, c.y + 37);
       ctx.font = "600 12px sans-serif";
-      ctx.fillText(`(${isPos ? "+" : "−"}${fmtNum(Math.abs(c.q), 1)} μC)`, c.x + 28, c.y + 34);
+      ctx.fillText(`(${valueText})`, c.x + 28, c.y + 34);
       ctx.restore();
     });
   }
@@ -1343,8 +1457,8 @@
     function coords(e) {
       const rect = introCanvas.getBoundingClientRect();
       return {
-        x: ((e.clientX - rect.left) * CW) / rect.width,
-        y: ((e.clientY - rect.top) * CH) / rect.height
+        x: ((e.clientX - rect.left) * introView.w) / rect.width,
+        y: ((e.clientY - rect.top) * introView.h) / rect.height
       };
     }
 
@@ -1369,7 +1483,7 @@
         introState.pointP = snapPointToGrid(pt);
         introState.drag = "point";
       } else if (introState.tool === "move") {
-        const idx = nearCharge(pt, 34);
+        const idx = nearCharge(pt, 34 * introView.s);
         if (idx >= 0) {
           const snapped = snapPointToGrid(pt);
           introState.charges[idx].x = snapped.x;
@@ -1379,7 +1493,7 @@
           introState.drag = null;
         }
       } else if (introState.tool === "del") {
-        const idx = nearCharge(pt, 34);
+        const idx = nearCharge(pt, 34 * introView.s);
         if (idx >= 0) introState.charges.splice(idx, 1);
       } else if (introState.tool === "plus" || introState.tool === "minus") {
         const snapped = snapPointToGrid(pt);
@@ -1452,39 +1566,40 @@
   });
 
   $("presetSingle").addEventListener("click", () => {
-    introState.charges = [{ x: 350, y: 300, q: introState.chargeMagUc }];
-    introState.pointP = { x: 550, y: 300 };
+    introState.charges = [{ x: 350 + introView.shift, y: 300, q: introState.chargeMagUc }];
+    introState.pointP = { x: 550 + introView.shift, y: 300 };
     drawIntroScene();
   });
 
   $("presetDipole").addEventListener("click", () => {
     introState.charges = [
-      { x: 350, y: 300, q: 2.0 },
-      { x: 650, y: 300, q: -2.0 }
+      { x: 350 + introView.shift, y: 300, q: 2.0 },
+      { x: 650 + introView.shift, y: 300, q: -2.0 }
     ];
-    introState.pointP = { x: 500, y: 200 };
+    introState.pointP = { x: 500 + introView.shift, y: 200 };
     drawIntroScene();
   });
 
   $("presetEqual").addEventListener("click", () => {
     introState.charges = [
-      { x: 350, y: 300, q: introState.chargeMagUc },
-      { x: 650, y: 300, q: introState.chargeMagUc }
+      { x: 350 + introView.shift, y: 300, q: introState.chargeMagUc },
+      { x: 650 + introView.shift, y: 300, q: introState.chargeMagUc }
     ];
-    introState.pointP = { x: 500, y: 300 };
+    introState.pointP = { x: 500 + introView.shift, y: 300 };
     drawIntroScene();
   });
 
   $("presetClear").addEventListener("click", () => {
     introState.charges = [];
     introState.pointP = null;
-    drawIntroScene();
+    applyLayout();
   });
 
   bindIntroCanvasInteraction();
 
   function drawIntroScene() {
-    introCtx.clearRect(0, 0, CW, CH);
+    beginView(introCanvas, introCtx, introView);
+    const CH = introView.h;
     drawGridAndAxes(introCtx, CH);
 
     if ($("chkLines").checked) {
@@ -1506,19 +1621,19 @@
 
     introCtx.save();
     introCtx.beginPath();
-    introCtx.arc(introState.pointP.x, introState.pointP.y, 7, 0, Math.PI * 2);
+    introCtx.arc(introState.pointP.x, introState.pointP.y, 7 * Math.sqrt(S), 0, Math.PI * 2);
     introCtx.fillStyle = getCssVar("--text");
     introCtx.fill();
     introCtx.lineWidth = 2;
     introCtx.strokeStyle = getCssVar("--card");
     introCtx.stroke();
-    introCtx.font = "italic bold 16px Georgia, serif";
-    introCtx.fillText("P", introState.pointP.x - 18, introState.pointP.y + 22);
+    introCtx.font = `italic bold ${px(16)} Georgia, serif`;
+    introCtx.fillText("P", introState.pointP.x - 18 * S, introState.pointP.y + 22 * S);
     introCtx.restore();
 
     if (field.E > 1) {
       const angCanvas = Math.atan2(-field.Ey, field.Ex);
-      const baseLen = Math.min(135, Math.max(32, Math.log10(field.E + 1) * 28));
+      const baseLen = introView.vs * Math.min(135, Math.max(32, Math.log10(field.E + 1) * 28));
 
       if ($("chkShowE").checked) {
         drawStyledVector(introCtx, introState.pointP.x, introState.pointP.y, angCanvas, baseLen * 1.18, getCssVar("--vec-e"), "E", "", -1, CH);
@@ -1566,8 +1681,8 @@
     function coords(e) {
       const rect = formalCanvas.getBoundingClientRect();
       return {
-        x: ((e.clientX - rect.left) * CW) / rect.width,
-        y: ((e.clientY - rect.top) * FORMAL_H) / rect.height
+        x: ((e.clientX - rect.left) * formalView.w) / rect.width,
+        y: ((e.clientY - rect.top) * formalView.h) / rect.height
       };
     }
 
@@ -1575,7 +1690,7 @@
       let idx = -1;
       let best = maxD;
       formalState.charges.forEach((c, i) => {
-        const d = Math.hypot(pt.x - c.x, pt.y - AXIS_Y);
+        const d = Math.hypot(pt.x - c.x, pt.y - formalView.axisY);
         if (d < best) {
           best = d;
           idx = i;
@@ -1590,27 +1705,27 @@
       const snappedX = snapXOnAxis(pt.x);
 
       if (formalState.tool === "point") {
-        formalState.pointP = { x: snappedX, y: AXIS_Y };
+        formalState.pointP = { x: snappedX, y: formalView.axisY };
         formalState.drag = "point";
       } else if (formalState.tool === "move") {
-        const idx = nearChargeOnAxis(pt, 36);
+        const idx = nearChargeOnAxis(pt, 36 * formalView.s);
         if (idx >= 0) {
           const occupied = formalState.charges.some((c, i) => i !== idx && c.x === snappedX);
           if (!occupied) formalState.charges[idx].x = snappedX;
-          formalState.charges[idx].y = AXIS_Y;
+          formalState.charges[idx].y = formalView.axisY;
           formalState.drag = idx;
         } else {
           formalState.drag = null;
         }
       } else if (formalState.tool === "del") {
-        const idx = nearChargeOnAxis(pt, 36);
+        const idx = nearChargeOnAxis(pt, 36 * formalView.s);
         if (idx >= 0) formalState.charges.splice(idx, 1);
       } else if (formalState.tool === "plus" || formalState.tool === "minus") {
         const occupied = formalState.charges.some(c => c.x === snappedX);
         if (formalState.charges.length < 4 && !occupied) {
           formalState.charges.push({
             x: snappedX,
-            y: AXIS_Y,
+            y: formalView.axisY,
             q: (formalState.tool === "plus" ? 1 : -1) * formalState.chargeMagUc
           });
         }
@@ -1624,12 +1739,12 @@
       const snappedX = snapXOnAxis(pt.x);
 
       if (formalState.drag === "point") {
-        formalState.pointP = { x: snappedX, y: AXIS_Y };
+        formalState.pointP = { x: snappedX, y: formalView.axisY };
       } else if (typeof formalState.drag === "number" && formalState.charges[formalState.drag]) {
         const occupied = formalState.charges.some((c, i) => i !== formalState.drag && c.x === snappedX);
         if (!occupied) {
           formalState.charges[formalState.drag].x = snappedX;
-          formalState.charges[formalState.drag].y = AXIS_Y;
+          formalState.charges[formalState.drag].y = formalView.axisY;
         }
       }
       drawFormalScene();
@@ -1678,26 +1793,26 @@
   });
 
   $("fPresetSingle").addEventListener("click", () => {
-    formalState.charges = [{ x: axisMetersToPx(2.0), y: AXIS_Y, q: formalState.chargeMagUc }];
-    formalState.pointP = { x: axisMetersToPx(5.0), y: AXIS_Y };
+    formalState.charges = [{ x: axisMetersToPx(2.0), y: formalView.axisY, q: formalState.chargeMagUc }];
+    formalState.pointP = { x: axisMetersToPx(5.0), y: formalView.axisY };
     drawFormalScene();
   });
 
   $("fPresetDipole").addEventListener("click", () => {
     formalState.charges = [
-      { x: axisMetersToPx(2.0), y: AXIS_Y, q: 2.0 },
-      { x: axisMetersToPx(6.0), y: AXIS_Y, q: -2.0 }
+      { x: axisMetersToPx(2.0), y: formalView.axisY, q: 2.0 },
+      { x: axisMetersToPx(6.0), y: formalView.axisY, q: -2.0 }
     ];
-    formalState.pointP = { x: axisMetersToPx(4.0), y: AXIS_Y };
+    formalState.pointP = { x: axisMetersToPx(4.0), y: formalView.axisY };
     drawFormalScene();
   });
 
   $("fPresetEqual").addEventListener("click", () => {
     formalState.charges = [
-      { x: axisMetersToPx(2.0), y: AXIS_Y, q: formalState.chargeMagUc },
-      { x: axisMetersToPx(6.0), y: AXIS_Y, q: formalState.chargeMagUc }
+      { x: axisMetersToPx(2.0), y: formalView.axisY, q: formalState.chargeMagUc },
+      { x: axisMetersToPx(6.0), y: formalView.axisY, q: formalState.chargeMagUc }
     ];
-    formalState.pointP = { x: axisMetersToPx(3.5), y: AXIS_Y };
+    formalState.pointP = { x: axisMetersToPx(3.5), y: formalView.axisY };
     drawFormalScene();
   });
 
@@ -1747,7 +1862,9 @@
   }
 
   function drawFormalScene() {
-    formalCtx.clearRect(0, 0, CW, FORMAL_H);
+    beginView(formalCanvas, formalCtx, formalView);
+    const FORMAL_H = formalView.h;
+    const AXIS_Y = formalView.axisY;
     drawHorizontalAxis(formalCtx);
 
     if ($("chkFormalLines").checked) {
@@ -1773,22 +1890,22 @@
 
     formalCtx.save();
     formalCtx.beginPath();
-    formalCtx.arc(formalState.pointP.x, AXIS_Y, 7, 0, Math.PI * 2);
+    formalCtx.arc(formalState.pointP.x, AXIS_Y, 7 * Math.sqrt(S), 0, Math.PI * 2);
     formalCtx.fillStyle = getCssVar("--text");
     formalCtx.fill();
     formalCtx.lineWidth = 2;
     formalCtx.strokeStyle = getCssVar("--card");
     formalCtx.stroke();
-    formalCtx.font = "italic bold 16px Georgia, serif";
-    formalCtx.fillText("P", formalState.pointP.x - 5, AXIS_Y - 14);
+    formalCtx.font = `italic bold ${px(16)} Georgia, serif`;
+    formalCtx.fillText("P", formalState.pointP.x - 5 * S, S === 1 ? AXIS_Y - 14 : AXIS_Y + 22 * S);
     formalCtx.restore();
 
     if ($("chkFormalIndiv").checked && analysis.items.length > 1) {
       analysis.items.forEach((it, idx) => {
         if (it.onCharge || it.mag < 1) return;
         const ang = it.dirSign >= 0 ? 0 : Math.PI;
-        const lenPx = Math.min(125, Math.max(30, Math.log10(it.mag + 1) * 26));
-        const yOff = AXIS_Y - 46 - idx * 36;
+        const lenPx = formalView.vs * Math.min(125, Math.max(30, Math.log10(it.mag + 1) * 26));
+        const yOff = S === 1 ? AXIS_Y - 46 - idx * 36 : AXIS_Y - 85 - idx * 58;
         drawStyledVector(
           formalCtx,
           formalState.pointP.x,
@@ -1799,14 +1916,15 @@
           "E",
           String(it.index),
           -1,
-          FORMAL_H
+          FORMAL_H,
+          S !== 1
         );
       });
     }
 
     if (analysis.ETotal > 1) {
       const angTotal = analysis.ExTotal >= 0 ? 0 : Math.PI;
-      const lenTotal = Math.min(155, Math.max(36, Math.log10(analysis.ETotal + 1) * 31));
+      const lenTotal = formalView.vs * Math.min(155, Math.max(36, Math.log10(analysis.ETotal + 1) * 31));
       drawStyledVector(
         formalCtx,
         formalState.pointP.x,
@@ -1938,6 +2056,29 @@
       </div>
     `;
   }
+
+  /* Cambia de vista al pasar de pantalla ancha a celular. Lo ya colocado se corre en bloque
+     (las distancias no cambian); si no entra en el plano chico, se conserva el ancho. */
+  function applyLayout() {
+    const target = COMPACT_MQ.matches ? INTRO_COMPACT : INTRO_WIDE;
+    if (target !== introView) {
+      const items = introState.charges.concat(introState.pointP ? [introState.pointP] : []);
+      const dx = target.shift - introView.shift;
+      const fits = items.every(o =>
+        o.x + dx >= GRID_STEP && o.x + dx <= target.w - GRID_STEP && o.y <= target.h - GRID_STEP);
+      if (fits) {
+        items.forEach(o => { o.x += dx; });
+        introView = target;
+      }
+    }
+    formalView = COMPACT_MQ.matches ? FORMAL_COMPACT : FORMAL_WIDE;
+    formalState.charges.forEach(c => { c.y = formalView.axisY; });
+    if (formalState.pointP) formalState.pointP.y = formalView.axisY;
+    drawIntroScene();
+    drawFormalScene();
+  }
+  COMPACT_MQ.addEventListener("change", applyLayout);
+  applyLayout();
 
   /* =========================================================================
      ESQUEMAS SVG PARA FACILITAR CADA PREGUNTA DE EVALUACIÓN
