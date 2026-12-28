@@ -1002,7 +1002,20 @@
 
   const DEFAULT_AULA_API = "https://script.google.com/macros/s/AKfycbzu0zouXnp_VB4eP6tjW4cajg4VjwafOac4sUD224gUOnbKX6ExlXlz6J_Awhso9Tj2/exec";
 
-  const urlParams = new URLSearchParams(window.location.search);
+  /* Los datos del estudiante se guardan solo en esta pestaña y se borran del enlace,
+     para que la cédula y los nombres no viajen si alguien lo comparte. */
+  let urlParams = new URLSearchParams(window.location.search);
+  try {
+    const claveDatos = "aula-campo-electrico-introduccion";
+    if (urlParams.get("ci")) {
+      sessionStorage.setItem(claveDatos, urlParams.toString());
+      const limpia = new URL(window.location.href);
+      ["ci", "nombre", "grupo", "tarea", "companeros", "api"].forEach((k) => limpia.searchParams.delete(k));
+      history.replaceState(null, "", limpia.href);
+    } else if (!urlParams.get("tarea") && !urlParams.get("nombre") && sessionStorage.getItem(claveDatos)) {
+      urlParams = new URLSearchParams(sessionStorage.getItem(claveDatos));
+    }
+  } catch (_) {}
   const PARAM_CI = (urlParams.get("ci") || "").trim();
   const PARAM_NOMBRE = (urlParams.get("nombre") || "").trim();
   const PARAM_GRUPO = (urlParams.get("grupo") || "").trim();
